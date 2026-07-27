@@ -94,13 +94,7 @@ def get_encode_function(raw_datasets, tokenizer, max_seq_length, func="encode_wi
 
 
 def encode_with_prompt_completion_format(example, tokenizer, max_seq_length):
-    '''
-    Original implementation of the function: https://github.com/allenai/open-instruct/blob/9ebcb582cfc243a6dab75b4302fa432784db26c2/open_instruct/finetune.py#L238
-
-    Here we assume each example has 'prompt' and 'completion' fields.
-    We concatenate prompt and completion and tokenize them together because otherwise prompt will be padded/trancated 
-    and it doesn't make sense to follow directly with the completion.
-    '''
+    ''' Format examples with 'prompt' and 'completion' fields. '''
     # if prompt doesn't end with space and completion doesn't start with space, add space
     if not example['prompt'].endswith((' ', '\n', '\t')) and not example['completion'].startswith((' ', '\n', '\t')):
         example_text = example['prompt'] + ' ' + example['completion']
